@@ -50,7 +50,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `elastic_agent_group / elastic_agent_user` | `root` / `root` | Owner of the configuration files, created when it is not root. The service itself runs as root, unless `--unprivileged` is given in elastic_agent_install_flags: set then `elastic-agent-user` / `elastic-agent`. |
 | `elastic_agent_install_origin` | `internet` | `internet` downloads the release tarball from elastic_agent_dl_url; `local` copies it instead from elastic_agent_local_files. |
 | `elastic_agent_dl_executor` | `host` | Only used when elastic_agent_install_origin is 'internet'. `host` downloads directly on the target host; `localhost` downloads on the Ansible controller first, then copies it to the target. |
-| `elastic_agent_version` | `9.0.3` | Elastic Agent version to install (or 'latest', resolved dynamically via the GitHub releases API when elastic_agent_install_origin is internet). |
+| `elastic_agent_version` | `9.6.0` | Elastic Agent version to install (or 'latest', resolved dynamically via the GitHub releases API when elastic_agent_install_origin is internet). |
 | `elastic_agent_distrib` | `linux` | OS component of the release archive file name. |
 | `elastic_agent_arch` | `x86_64` | Architecture component of the release archive file name — not auto-detected from ansible_facts.architecture, unlike some sibling roles. |
 | `elastic_agent_pkg_name` | `elastic-agent-{{ elastic_agent_version }}-{{ elastic_agent_distrib }}-{{ elastic_agent_arch }}.tar.gz` | Release archive file name, built from version/distrib/arch. |
@@ -111,7 +111,7 @@ Internal variable (`vars/main.yml`): `_elastic_agent_release_api_url`, the GitHu
 
 ## Examples
 
-Default behavior: install Elastic Agent 9.0.3 standalone, downloaded directly by the managed host, with no configuration deployed yet.
+Default behavior: install Elastic Agent 9.6.0 standalone, downloaded directly by the managed host, with no configuration deployed yet.
 
 ```yaml
 ---
