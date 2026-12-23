@@ -18,6 +18,7 @@ Installs and configures Elastic Agent as a standalone or Fleet-managed agent: do
 Downloads the release tarball (by the host, by the Ansible controller, or from a local file), checks its SHA512 and runs the official `elastic-agent install`, which creates the systemd service. The install is skipped when the installed version is already `elastic_agent_version`. `elastic-agent.yml` and `inputs.d/*.yml` are for standalone agents; a Fleet-managed agent is enrolled with `elastic_agent_install_flags`.
 
 ## Requirements
+
 - A systemd-based target OS (elastic-agent is installed/managed as a systemd unit)
 - Outbound HTTPS access to artifacts.elastic.co (and api.github.com for version resolution) when elastic_agent_install_origin: internet
 
@@ -55,7 +56,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `elastic_agent_pkg_name` | `elastic-agent-{{ elastic_agent_version }}-{{ elastic_agent_distrib }}-{{ elastic_agent_arch }}.tar.gz` | Release archive file name, built from version/distrib/arch. |
 | `elastic_agent_dl_url` | `https://artifacts.elastic.co/downloads/beats/elastic-agent/{{ elastic_agent_pkg_name }}` | Download URL used when elastic_agent_install_origin is 'internet' — downloads are checksum-verified against the companion `.sha512` file published alongside the artifact. |
 | `elastic_agent_temp_dir` | `/tmp` | Parent of the temporary directory used on the target host (about 2 GB, must not be mounted noexec), and download directory on the controller with `elastic_agent_dl_executor: localhost`. |
-| `elastic_agent_local_files` | `~/Downloads/shared-files/{{ role_path | basename }}/{{ elastic_agent_pkg_name }}` | Path on the Ansible controller to the release archive, used when elastic_agent_install_origin is 'local'. |
+| `elastic_agent_local_files` | `~/Downloads/shared-files/{{ role_path \| basename }}/{{ elastic_agent_pkg_name }}` | Path on the Ansible controller to the release archive, used when elastic_agent_install_origin is 'local'. |
 
 ### Configuration
 
@@ -86,7 +87,7 @@ Internal variable (`vars/main.yml`): `_elastic_agent_release_api_url`, the GitHu
 
 ## Generated files layout
 
-```
+```text
 /usr/bin/elastic-agent
 {{ elastic_agent_config_path }}/elastic-agent.yml                 (when elastic_agent_config is non-empty)
 {{ elastic_agent_config_path }}/inputs.d/<name>.yml               (one per elastic_agent_config_d entry)
