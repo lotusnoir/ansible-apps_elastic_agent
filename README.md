@@ -32,6 +32,29 @@ Downloads the release tarball (by the host, by the Ansible controller, or from a
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 106.8 s | 6.1 s | 1 |
+| debian12 | 107.3 s | 6.3 s | 1 |
+| debian13 | 97.2 s | 6.7 s | 1 |
+| oraclelinux10 | 113.1 s | 7.9 s | 1 |
+| oraclelinux8 | 196.5 s | 24.7 s | 1 |
+| oraclelinux9 | 190.2 s | 26.3 s | 1 |
+| redhat10 | 109.9 s | 7.9 s | 1 |
+| redhat8 | 186.9 s | 24.7 s | 1 |
+| redhat9 | 275.6 s | 24.6 s | 1 |
+| rocky10 | 171.8 s | 6.7 s | 1 |
+| rocky8 | 222.2 s | 23.9 s | 1 |
+| rocky9 | 205.3 s | 10.3 s | 1 |
+| ubuntu22 | 145.3 s | 19.5 s | 1 |
+| ubuntu24 | 75.0 s | 8.8 s | 1 |
+| ubuntu26 | 157.6 s | 12.6 s | 1 |
+| **Mean** | **157.4 s** | **14.5 s** | 15 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
