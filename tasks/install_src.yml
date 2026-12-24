@@ -1,4 +1,12 @@
 ---
+# Otherwise the installed version never matches: the agent would be reinstalled and lose its enrolment at each run
+- name: "Check the version of a local archive"
+  ansible.builtin.assert:
+    that: elastic_agent_version != 'latest'
+    fail_msg: "elastic_agent_install_origin: local needs a real elastic_agent_version, not latest"
+    quiet: true
+  when: elastic_agent_install_origin == 'local'
+
 # --binary-only: the version must be known even when the daemon is stopped
 - name: "Get current version"
   ansible.builtin.command: /usr/bin/elastic-agent version --binary-only
